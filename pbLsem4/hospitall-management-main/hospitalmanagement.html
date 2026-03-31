@@ -1,0 +1,252 @@
+<html>
+
+<body>
+href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
+  <head>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <div class="clock">Loading...</div>
+
+  <header>
+<div class="circle key" data-key="Capslock">
+<img src="info.svg" alt="info" >
+</div>
+    <h2>Life Saver</h2>
+
+    <nav class="navbar">
+      <div class="logo">
+        <img src="WhatsApp Image 2026-03-14 at 10.46.43 PM.jpeg" alt="Logo">
+      </div>
+
+      <a href="#">Home</a>
+
+      <a href="#" onclick="appointment()">Appointments</a>
+      <a href="billing.html">Billing</a>
+      
+      <a href="#" onclick="drportfolia()">Dr Portfolio</a>
+      <a href="bed.html">Bed alocation</a>
+      ‪<a href="http://localhost/htmlp/p1.php">BMI</a>
+
+
+<div class="up key" data-key="Arrowup">
+<img src="upf.svg" alt="upf">
+</div>
+<div class="down key" id="callBtn">
+  <img src="downf.svg" alt="downf">
+</div>
+
+
+    </nav>
+  </header>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-container">
+    <video autoplay muted loop>
+      <source src="18980986-uhd_3840_2160_30fps.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <section class="hero">
+      <h1>Welcome to Our Digital Hospital System</h1>
+      <p>
+        This system reduces paperwork and improves accuracy by digitizing
+        patient records, appointments, and billing in a simple web-based platform.
+      </p>
+      <a href="patient_dashboard.html" class="btn">Get Started</a>
+    </section>
+  </div>
+
+  <!-- Emergency Button -->
+  <div class="floating-btn3" onclick="emergence()">
+    Emergency Booking
+  </div> 
+
+
+
+  <!-- SERVICES -->
+  <section class="services">
+
+    <div class="form-container">
+      <h3>Our Doctors</h3>
+      <a href="drportfolia.html">
+        <img src="https://img.icons8.com/?size=160&id=0WWwdtiSb6xB&format=png">
+      </a>
+    </div>
+
+  
+    <div class="form-container">
+      <h3>Our Machines</h3>
+      <a href="machines.html">
+        <img
+          src="https://cdn.iconscout.com/icon/premium/png-512-thumb/mri-machine-icon-svg-download-png-12228989.png?f=webp&w=512">
+      </a>
+    </div>
+
+    <div class="form-container">
+      <h3>Our Department</h3>
+      <a href="Department.html">
+        <img src="https://img.icons8.com/?size=160&id=0WeAgenmoZYs&format=png">
+      </a>
+
+
+<br>
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+  </section>
+  <a href="https://wa.me/917668023734?text=Hello%20I%20want%20appointment" target="_blank" class="btn whatsapp">
+    WhatsApp
+</a>
+
+</a>
+<a href="mailto:lifesaverhospital@gmail.com?subject=Hospital Appointment&body=Hello, I want to book an appointment." class ="btn_Email">
+    Email Us
+</a>
+
+  <section class="feedback">
+    <h1>Feedback</h1>
+    <textarea placeholder="Write your feedback here..."></textarea>
+  </section>
+
+  <footer>
+    2026 Hospital Management System | All Rights Reserved
+  </footer>
+
+
+  <script>
+
+let down = document.querySelector(".down.key");
+
+down.addEventListener('click', () => {
+  window.location.href = "tel:+918929224438";
+});
+
+
+    setInterval(() => {
+      let clock = new Date();
+      let h = clock.getHours();
+      let m = clock.getMinutes();
+      let s = clock.getSeconds();
+      let d = clock.getDate();
+      let mo = clock.getMonth() + 1;
+      let y = clock.getFullYear();
+
+      document.getElementsByClassName('clock')[0].innerHTML =
+        h + ":" + m + ":" + s + " | Date: " + d + "/" + mo + "/" + y;
+    }, 1000);
+
+
+
+
+</script>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+//ai , call butn
+<style>
+
+.down, .up {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    z-index: 1;
+transition : 0.5s all ease;
+}
+
+
+
+.down:hover {
+    animation: callShake 0.6s ease-in-out infinite;
+}
+
+@keyframes callShake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    50% { transform: rotate(-15deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+
+/* PULSE RINGS */
+.down::before,
+.down::after,
+.up::before,
+.up::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 9px solid rgba(91, 255, 255, 0.3);
+    animation: pulseRing 5s infinite;
+}
+
+
+.down::after,
+.up::after {
+    animation-delay: 2.25s;
+}
+
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    70% {
+        transform: scale(1.6);
+        opacity: 0.1;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+         box-shadow: 0 0 40px 25px rgba(132, 254, 254, 0.738);
+    }
+}
+
+.up:hover {
+    transform: scale(1.05);
+}
+
+
+
+.circle{
+    border-radius: 50%;
+height: 28px;
+width: 32px;
+background-color:  transparent;
+}
+
+.circle:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+     box-shadow: inset 2px 2px 10px rgb(0, 0, 0);
+}
+</style>

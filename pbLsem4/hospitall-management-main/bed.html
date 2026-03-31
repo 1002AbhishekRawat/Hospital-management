@@ -1,0 +1,252 @@
+
+<html>
+
+<style>
+  *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: #083335;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+h1{
+  font-size: 35px;
+  margin-bottom: 25px;
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0,212,255,0.6);
+}
+
+/* Bed Status Box */
+.bed-box{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+/* Cards */
+.card{
+  background: white;
+  color: black;
+  width: 250px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-8px);
+}
+
+.card h2{
+  font-size: 20px;
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+.card h3{
+  font-size: 30px;
+  font-weight: bold;
+  color: #083335;
+}
+
+/* Allocate Form Container */
+.container{
+  background: white;
+  color: black;
+  width: 450px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 18px rgba(0,0,0,0.6);
+}
+
+.container h2{
+  color: #3498db;
+  margin-bottom: 15px;
+  font-size: 25px;
+}
+
+/* Labels */
+label{
+  display: block;
+  text-align: left;
+  margin-left: 10px;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #083335;
+}
+
+/* Inputs */
+input, select{
+  width: 95%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid gray;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, select:focus{
+  border: 2px solid #3498db;
+  box-shadow: 0 0 10px rgba(52,152,219,0.5);
+}
+
+/* Allocate Button */
+button{
+  margin-top: 15px;
+  padding: 12px 18px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover{
+  background: #2980b9;
+  transform: scale(1.05);
+}
+
+/* Message */
+#msg{
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Table Heading */
+.table-heading{
+  margin-top: 40px;
+  font-size: 28px;
+  color: #00d4ff;
+}
+
+/* Table Design */
+table{
+  width: 95%;
+  margin: auto;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: white;
+  color: black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,0,0,0.7);
+}
+
+th{
+  background: #3498db;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+}
+
+td{
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+tr:hover{
+  background: #f2f2f2;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .container{
+    width: 95%;
+  }
+
+  table{
+    font-size: 12px;
+  }
+
+  th, td{
+    padding: 8px;
+  }
+}
+</style>
+<head>
+  <title>Bed Management System</title>
+</head>
+
+<body>
+
+  <h1> Bed Management System</h1>
+
+  <div class="bed-box">
+
+    <div class="card">
+      <h2>Total Beds</h2>
+      <h3 id="totalBeds">0</h3>
+    </div>
+
+    <div class="card">
+      <h2>Allocated Beds</h2>
+      <h3 id="allocatedBeds">0</h3>
+    </div>
+
+    <div class="card">
+      <h2>Available Beds</h2>
+      <h3 id="availableBeds">0</h3>
+    </div>
+
+  </div>
+
+  <div class="container">
+    <h2>Allocate Bed</h2>
+    <label>Patient Name</label>
+    <input type="text" id="pname" placeholder="Patient Name"><br>
+    <label>Patient ID</label>
+    <input type="text" id="pid" placeholder="Patient ID"><br>
+<label>Bed Type</label>
+    <select id="bedType">
+      <option value="">Select Bed Type</option>
+      <option>General</option>
+      <option>ICU</option>
+      <option>Private</option>
+    </select>
+<br>
+<br>
+    <button onclick="allocate()" >Allocate Bed</button>
+
+    <h3 id="msg"></h3>
+  </div>
+
+  <h2 class="table-heading">Allocated Beds Dashboard</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Patient Name</th>
+        <th>Patient ID</th>
+        <th>Bed Type</th>
+        <th>Bed No.</th>
+ 
+        
+      </tr>
+    </thead>
+
+    <tbody id="bedTableBody"></tbody>
+    <button onclick="discharge()">discharge</button>
+  </table>
+
+  <script src="bed.js"></script>
+</body>
+</html>

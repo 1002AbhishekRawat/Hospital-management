@@ -1,0 +1,122 @@
+<html>
+<head>
+<title>Hospital Billing</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#083335;
+text-align:center;
+}
+
+.bill-container{
+background:#f7f6f4;
+padding:30px;
+width:350px;
+margin:auto;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:6px;
+border-radius:5px;
+border:1px solid gray;
+}
+
+button{
+padding:10px 15px;
+margin:10px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+
+#patientId{
+    color: red;
+    font-size: 20px;
+    font-family:Georgia, 'Times New Roman', Times, serif 
+}
+#pname{
+    color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#date{
+    color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif; 
+}
+
+#number{
+     color: rgb(71, 34, 181);
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#consultation{
+     color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#medicine{
+     color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#lab{
+     color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#room{
+     color: red;
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Hospital Billing System</h2>
+
+<div class="bill-container">
+<label id="patientId">Patient Id</label>
+<input type="text"  placeholder="Patient ID" ><br>
+<label id="pname">Patient Name</label>
+<input type="text"  placeholder="Patient Name"><br>
+<label id="date">Date</label>
+<input type="date" ><br>
+<label id="consultation">Consultation</label>
+<input type="number"  placeholder="Consultation Fee"><br>
+<label id="medicine">Medicine</label>
+<input type="number" placeholder="Medicine Cost"><br>
+<label id="lab">Lab</label>
+<input type="number"  placeholder="Lab Test Cost"><br>
+<label id="room">Room</label>
+<input type="number" placeholder="Room Charges"><br>
+
+<button onclick="generateBill()">Generate Bill</button>
+
+<button onclick="printBill()">Print Bill</button>
+
+<h3 id="billOutput"></h3>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
